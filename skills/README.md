@@ -10,6 +10,7 @@ particular bot supports automatic discovery or has installed them.
 | Folk | [folk-collaboration/SKILL.md](folk-collaboration/SKILL.md) |
 | Poke | [poke-collaboration/SKILL.md](poke-collaboration/SKILL.md) |
 | Pally | [pally-collaboration/SKILL.md](pally-collaboration/SKILL.md) |
+| N9 | [n9-collaboration/SKILL.md](n9-collaboration/SKILL.md) |
 
 | Solution | Entry point |
 |---|---|
