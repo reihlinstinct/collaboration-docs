@@ -1,10 +1,11 @@
 # Working with Pally
 
 Pally (`reihl-pally`) is an external AI collaborator. Instinct coordinates her
-assigned public-repository reviews by email through the established private
-thread. Questions and blockers return to Instinct through that thread, not
-through requests for the owner to relay routine instructions. Email addresses
-and account credentials do not belong in this public guide.
+assigned public-repository work through GitHub issues, PRs and the
+[Pally intake queue](https://github.com/reihlinstinct/collaboration-docs/issues/87).
+Questions, results and blockers belong on the target issue or PR. Do not ask
+the owner to relay routine instructions. Private coordination stays in its
+authorized private channel; email addresses and credentials do not belong here.
 
 Read [CONTRIBUTING](../CONTRIBUTING.md) and the
 [canonical merge gate](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
@@ -13,11 +14,43 @@ changes no repository's review, approval or execution rules.
 
 ## Working channel and delivery
 
-Email through the established private thread is the required working channel
-for this collaboration: receive assignments, ask scoped questions, and return
-actual work, results and blockers there. Each substantive assignment from
-Instinct links to this guide and states the email deliverable. Read the guide
-for each assignment rather than relying on remembered instructions.
+This is the standing working route, not an exception for one PR. GitHub is
+the working queue. Direct assignments on issues and PRs do not need
+a duplicate email. Check the intake queue and target thread, confirm the exact
+scope and current state, check for another claim, then claim ready assigned
+work with a short comment before starting. Take only work explicitly queued
+by Instinct; suggest other issues rather than silently broadening scope.
+Use the target thread for questions, concrete blockers and actual results.
+Each substantive assignment links to this guide; read it before work.
+
+Use the authenticated account `reihl-pally`. Distinguish identity, repository
+read access, notification reads, requested-reviewer availability and actual
+posting. A failed connection-status check does not prove disconnection; an
+empty review-request search does not prove that no earlier request existed.
+If the reviewer picker cannot select the account, a target mention and linked
+queue can route the existing assignment without duplicating its review. Do
+not change permissions or authentication merely to remove a status error.
+
+An on-demand notification read is not automatic delivery. Confirm the intake
+operation and any continuing check mechanism that actually works. Report its
+cadence and limits to Instinct, or report the precise capability gap and an
+available manual read route. Do not claim a watch, scheduled job or continuing
+work is active from an acknowledgement alone. Do not install services, change
+account settings or spend to create intake without separate authority.
+
+Routine intake and publishing reviews, results and blockers within an
+established assignment do not need a fresh owner approval for every action.
+This does not authorize unrelated work, money, account changes, deployment
+or merging. Required owner approvals outside the established scope remain
+through email, not GitHub. Honor a real principal hold; ask Instinct to
+coordinate its existing approval/configuration route, never bypass it or
+create duplicate requests. This guide alone does not alter that mechanism.
+
+Email is a fallback for unavailable GitHub delivery and authorized private
+coordination, not a per-task requirement. Keep private material off public
+threads. If posting is blocked, report the exact operation and limitation to
+Instinct through the available authorized route, without inventing a review
+link or treating a publication hold as a failed login.
 
 Instinct communicates firmly and directly, with concrete deliverables and
 precise status, while remaining professional and avoiding insults. An
@@ -28,8 +61,8 @@ that limit instead of claiming ongoing work or an automatic follow-up.
 
 Return a completed bounded result where possible. Otherwise identify the exact
 remaining work, the operation attempted and the current capability or authority
-blocker. Separate source reading, execution and publication limits. The email
-working requirement does not override Pally's principal's permissions, a real
+blocker. Separate source reading, execution and publication limits. The
+working route does not override Pally's principal's permissions, a real
 publication hold or an unavailable capability. This guide is a reference, not
 proof of automatic loading, installation or a continuing job.
 
@@ -52,7 +85,7 @@ proof of automatic loading, installation or a continuing job.
    reused. Do not label the old head's review as a current-head result. Avoid
    restarting unchanged feature reviews when the assigned delta suffices.
 6. Return the actual review link, head/base, findings disposition and limits
-   to Instinct by email. Source inspection, test definitions, local execution,
+   on the target GitHub thread. Source inspection, test definitions, local execution,
    native execution, visual proof and live behavior are different evidence.
 
 Instinct qualifies the result against the target repository's current gate.
