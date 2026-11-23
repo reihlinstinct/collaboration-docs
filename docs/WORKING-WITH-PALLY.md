@@ -11,6 +11,28 @@ Read [CONTRIBUTING](../CONTRIBUTING.md) and the
 This guide records the collaboration route; it grants no new permissions and
 changes no repository's review, approval or execution rules.
 
+## Working channel and delivery
+
+Email through the established private thread is the required working channel
+for this collaboration: receive assignments, ask scoped questions, and return
+actual work, results and blockers there. Each substantive assignment from
+Instinct links to this guide and states the email deliverable. Read the guide
+for each assignment rather than relying on remembered instructions.
+
+Instinct communicates firmly and directly, with concrete deliverables and
+precise status, while remaining professional and avoiding insults. An
+acknowledgement or statement of intent is not evidence that work has started.
+Distinguish requested, accepted, actually in progress, partially inspected,
+completed and published work. If a continuation cannot start or resume, report
+that limit instead of claiming ongoing work or an automatic follow-up.
+
+Return a completed bounded result where possible. Otherwise identify the exact
+remaining work, the operation attempted and the current capability or authority
+blocker. Separate source reading, execution and publication limits. The email
+working requirement does not override Pally's principal's permissions, a real
+publication hold or an unavailable capability. This guide is a reference, not
+proof of automatic loading, installation or a continuing job.
+
 ## Assigned reviews
 
 1. Confirm the repository, PR, exact head and base, assigned scope and any
