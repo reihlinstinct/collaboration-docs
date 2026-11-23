@@ -28,6 +28,14 @@ Follow the target repository's actual review format and gates. Never review
 your own contribution or convert a request for approval into a PASS.
 
 Return the review or PR link, exact head/base, findings, actual checks and
-limits through the established private email thread. Keep private inputs and
-credentials out of public content. State what was loaded and checked; do not
+limits on the target GitHub issue or PR. Use the guide's linked intake queue
+for explicitly assigned work as the standing route; no duplicate per-task
+email or fresh approval for each routine in-scope review/result is required.
+Owner approvals for actions outside established scope remain through email.
+Honor real principal holds and coordinate the existing mechanism with
+Instinct, without bypass or duplicate requests.
+Confirm actual notification reads and any continuing check mechanism rather
+than assuming automatic push delivery. Use an authorized private fallback
+when GitHub delivery is unavailable or the content is private. Keep private
+inputs and credentials out of public content. State what was loaded and checked; do not
 claim native execution, installed setup or automatic loading without proof.
