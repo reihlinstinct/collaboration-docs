@@ -217,6 +217,20 @@ class PersonalDataScanTest(unittest.TestCase):
         self.assertIn('docs/b.md', result.stdout)
         self.assertNotIn('docs/c.md', result.stdout)
 
+    def test_credential_shape_inside_allowlisted_url_path_is_flagged(self):
+        key = 'AKIA' + 'B' * 16  # all letters, so only the token check can catch it
+        files = {
+            'docs/a.md': f'https://github.com/reihlinstinct/{key}\n',
+            'docs/b.md': f'https://x.example.invalid/{key}\n',
+            'docs/c.md': f'reihlinstinct/{key}\n',
+            'docs/d.md': 'https://github.com/reihlinstinct/' + 'BEGIN RSA PRIVATE KEY' + '\n',
+        }
+        result = run_scan(files)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        for name in files:
+            self.assertIn(name, result.stdout)
+        self.assertNotIn(key, result.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

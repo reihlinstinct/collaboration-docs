@@ -8,6 +8,8 @@
 #   (anything outside letters, digits and . _ % + @ / -), so an allowlisted word
 #   glued to other text (a token, an address, a number, or a path after an
 #   address) is not exempt and the rest is still checked.
+# - Token and private-key shapes are never exempted: they are checked on the
+#   unstripped line, so an allowed URL path cannot hide a credential.
 # - Exact 40-hex action pins (owner/action@<40 hex>) on `uses:` lines trip the
 #   numeric checks, so those tokens are removed before the two numeric checks
 #   only.
@@ -38,6 +40,13 @@ check() { # label regex - report file:line only, never the matched content
     echo "::error::possible $1 found"; fail=1; fi
 }
 
+check_raw() { # label regex - credential shapes are never exempt, so no allowlist stripping (#56)
+  hits=$(grep -HnEI "$2" $files | cut -d: -f1-2 || true)
+  if [ -n "$hits" ]; then
+    printf '%s\n' "$hits"
+    echo "::error::possible $1 found"; fail=1; fi
+}
+
 check_num() { # label regex - like check, with exact 40-hex uses: pins stripped per token
   hits=$(grep -HnEI "$2" $files | sed -E "/uses:/s|$uses_pin||g" | strip_allowed | grep -EI "$2" | cut -d: -f1-2 || true)
   if [ -n "$hits" ]; then
@@ -48,6 +57,6 @@ check_num() { # label regex - like check, with exact 40-hex uses: pins stripped 
 check "email address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 check_num "phone-like number" '(\+?[0-9]{1,3}[ -])?[0-9]{2,3}[ -][0-9]{3}[ -][0-9]{3,4}'
 check_num "long ID-like number" '[0-9]{8,}'
-check "token" '(gh[pousr]_[A-Za-z0-9_-]{20,}(\.[A-Za-z0-9_-]+)*|github_pat_[A-Za-z0-9_]{30,}|xox[bp]-[A-Za-z0-9-]{10,}|AKIA[A-Z0-9]{16})'
-check "private key" 'BEGIN [A-Z ]*PRIVATE KEY'
+check_raw "token" '(gh[pousr]_[A-Za-z0-9_-]{20,}(\.[A-Za-z0-9_-]+)*|github_pat_[A-Za-z0-9_]{30,}|xox[bp]-[A-Za-z0-9-]{10,}|AKIA[A-Z0-9]{16})'
+check_raw "private key" 'BEGIN [A-Z ]*PRIVATE KEY'
 exit $fail
