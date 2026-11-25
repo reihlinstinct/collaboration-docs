@@ -148,5 +148,75 @@ class PersonalDataScanTest(unittest.TestCase):
         self.assertIn('email address', result.stdout)
 
 
+    # #56: an allowlisted word glued to other text must not exempt the glued text.
+    def test_token_glued_to_allowlisted_word_is_flagged(self):
+        token = 'ghp' + '_' + 'a' * 20
+        result = run_scan({'docs/x.md': f'{token}reihlinstinct\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('token', result.stdout)
+        self.assertNotIn(token, result.stdout)
+
+    def test_token_joined_by_underscore_to_allowlisted_word_is_flagged(self):
+        token = 'ghp' + '_' + 'a' * 20
+        result = run_scan({'docs/x.md': f'{token}_reihlinstinct\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('token', result.stdout)
+
+    def test_email_with_allowlisted_local_part_is_flagged(self):
+        email = 'reihlinstinct+x' + '@' + 'gmail.com'
+        result = run_scan({'docs/x.md': f'contact {email}\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('email address', result.stdout)
+        self.assertNotIn(email, result.stdout)
+
+    def test_email_on_allowlisted_look_alike_domain_is_flagged(self):
+        email = 'a' + '@' + 'reihlinstinct.example.net'
+        result = run_scan({'docs/x.md': f'{email}\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('email address', result.stdout)
+
+    def test_email_glued_to_allowlisted_path_is_flagged(self):
+        email = 'real' + '@' + 'x.com'
+        result = run_scan({'docs/x.md': f'{email}/reihlinstinct\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('email address', result.stdout)
+
+    def test_number_glued_to_allowlisted_word_is_flagged(self):
+        result = run_scan({'docs/x.md': 'reihlinstinct12345678 and reihlinstinct-98765432\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('long ID-like number', result.stdout)
+
+    def test_allowlisted_urls_and_slugs_pass(self):
+        result = run_scan({'docs/x.md':
+            'see https://github.com/reihlinstinct/collaboration-docs/pull/47 and '
+            'reihlinstinct/repo-checks, (reihlinstinct), "reihlinstinct".\n'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+    def test_digits_or_secret_glued_after_allowlisted_url_are_flagged(self):
+        token = 'ghp' + '_' + 'a' * 20
+        result = run_scan({'docs/a.md': 'https://github.com/reihlinstinct/12345678901\n',
+                           'docs/b.md': f'https://github.com/reihlinstinct/x/{token}\n',
+                           'docs/c.md': 'https://x.example.invalid/98765432123\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        for name in ('docs/a.md', 'docs/b.md', 'docs/c.md'):
+            self.assertIn(name, result.stdout)
+
+
+    def test_synthetic_invalid_mailbox_with_prefixed_domain_passes(self):
+        mailbox = 'billing' + '@' + 'invoices-example.invalid'
+        result = run_scan({'docs/x.md': f'- From: `{mailbox}`, subject "x"\n'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_digits_glued_to_owner_or_invalid_host_are_flagged(self):
+        result = run_scan({'docs/a.md': 'https://github.com/reihlinstinct12345678\n',
+                           'docs/b.md': 'host x.example.invalid12345678\n',
+                           'docs/c.md': 'https://github.com/reihlinstinct/pull/47 ok\n'})
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('docs/a.md', result.stdout)
+        self.assertIn('docs/b.md', result.stdout)
+        self.assertNotIn('docs/c.md', result.stdout)
+
+
 if __name__ == '__main__':
     unittest.main()

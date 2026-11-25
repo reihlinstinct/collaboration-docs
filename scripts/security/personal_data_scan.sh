@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Scan tracked Markdown/YAML for personal data and secrets.
-# Exemptions are stripped per token, never per line (#22):
-# - Allowlisted strings (example.invalid, reihlinstinct, users.noreply) remove
-#   only the contiguous email/URL-like run that contains them, for example
-#   `123+x@users.noreply.github.com` or `github.com/reihlinstinct/repo`. The
-#   rest of the line is still checked, so a real email, token or number on the
-#   same line as an allowlisted string is caught.
+# Exemptions are stripped per token, never per line (#22, #56):
+# - Allowlisted strings are removed only when the WHOLE token has an exact
+#   allowed shape: an email on users.noreply.github.com or example.invalid, a
+#   github.com/reihlinstinct URL or owner/repo path, a *.example.invalid host,
+#   or the bare word reihlinstinct. A token must start and end at a boundary
+#   (anything outside letters, digits and . _ % + @ / -), so an allowlisted word
+#   glued to other text (a token, an address, a number, or a path after an
+#   address) is not exempt and the rest is still checked.
 # - Exact 40-hex action pins (owner/action@<40 hex>) on `uses:` lines trip the
 #   numeric checks, so those tokens are removed before the two numeric checks
 #   only.
@@ -13,15 +15,20 @@ set -u
 cd "$(git rev-parse --show-toplevel)"
 files=$(git ls-files '*.md' '*.yml')
 fail=0
-common='example\.invalid|reihlinstinct|users\.noreply'
 uses_pin='[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[a-f0-9]{40}'
-# The contiguous email/URL-like run around an allowlisted string. Spaces,
-# commas, quotes and brackets end the run.
-allowed_run="[A-Za-z0-9._%+@/-]*($common)[A-Za-z0-9._%+@/-]*"
+# Token boundaries: the start of the content after "file:line:", or one
+# character outside the run class (which includes the underscore).
+lb='(^[^:]*:[0-9]+:|[^A-Za-z0-9._%+@/_-])'
+rb='([^A-Za-z0-9._%+@/_-]|$)'
 
-strip_allowed() { # remove allowlisted runs from the content after "file:line:"
-  # The prefix group ends at a non-run character, so the whole run is removed.
-  sed -E ":a; s#^([^:]*:[0-9]+:(.*[^A-Za-z0-9._%+@/-])?)$allowed_run#\\1#; ta"
+strip_allowed() { # remove whole allowlisted tokens from the content after "file:line:"
+  sed -E ":a
+    s#$lb[A-Za-z0-9._%+-]+@users\.noreply\.github\.com$rb#\1\2#
+    s#$lb[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)*[A-Za-z0-9-]*example\.invalid$rb#\1\3#
+    s#$lb(https?://)?(www\.)?github\.com/reihlinstinct(/[A-Za-z.-]+|/[0-9]{1,5})*$rb#\1\5#
+    s#$lb(https?://)?([A-Za-z-]+\.)*example\.invalid(/[A-Za-z.-]+|/[0-9]{1,5})*$rb#\1\5#
+    s#$lb(reihlinstinct/[A-Za-z-]+|reihlinstinct)$rb#\1\3#
+    ta"
 }
 
 check() { # label regex - report file:line only, never the matched content
