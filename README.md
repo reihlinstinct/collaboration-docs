@@ -31,6 +31,7 @@ or proof that a bot has loaded the setup. Existing repository gates still apply.
 | [docs/WORKING-WITH-PALLY.md](docs/WORKING-WITH-PALLY.md) | Pally's email coordination, assigned exact-head reviews, evidence and limits |
 | [docs/WORKING-WITH-N9.md](docs/WORKING-WITH-N9.md) | N9 public-source reviews, evidence, publication permissions and limits |
 | [docs/PHISHING-HANDLING.md](docs/PHISHING-HANDLING.md) | Safe procedure for investigating and reporting phishing, with a synthetic practice sample |
+| [docs/OPERATING-CONDUCT.md](docs/OPERATING-CONDUCT.md) | Maintainer operating conduct: promises become issues, task pickup, checkpoints, protection restoration |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change these docs, and the label and milestone scheme used in every repo |
 
 These documents are general. They contain no personal data, credentials, or details of private cases. A CI check scans every change for emails, phone-like numbers, long ID-like numbers and token patterns.
