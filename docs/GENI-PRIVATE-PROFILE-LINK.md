@@ -30,12 +30,17 @@ that is used. General method only; no real profiles appear here. Written
 2. **Use the link Geni offers.** Open the profile from that page and copy the
    address from the browser. If Geni shows only an upgrade prompt and no
    profile, the account has no access: report that and stop.
-3. **Let the owner identify the profile.** The tree owner says which
-   profile is meant, by naming it or by pointing to it in the owner's own
-   tree. The operator does not compare or list family or manager details to
-   decide who a profile is.
-4. **Return only the link** the owner pointed to, and say which route
-   produced it. Do not add relationship, family or manager details.
+3. **Identify the profile from what the owner supplied.** The primary route
+   is the owner's own identification: the owner names the profile, sends a
+   link or a screenshot, or points to it in the owner's tree. If the request
+   carries only details the owner wrote (for example a name), check the
+   profile page the account is shown against those details only. Do not
+   gather, compare or list any other detail from the page, such as family or
+   manager lines. If the owner's details do not clearly match one profile,
+   return no link and ask the owner.
+4. **Return only the link** the owner's request led to, with the route used
+   and one line saying it matches what the owner supplied. Do not add
+   relationship, family or manager details.
 
 ## If access is missing
 
