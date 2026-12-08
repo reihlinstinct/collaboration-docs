@@ -31,6 +31,7 @@ or proof that a bot has loaded the setup. Existing repository gates still apply.
 | [docs/WORKING-WITH-PALLY.md](docs/WORKING-WITH-PALLY.md) | Pally's email coordination, assigned exact-head reviews, evidence and limits |
 | [docs/WORKING-WITH-N9.md](docs/WORKING-WITH-N9.md) | N9 public-source reviews, evidence, publication permissions and limits |
 | [docs/PARKING-READINESS-0430.md](docs/PARKING-READINESS-0430.md) | Daily 04:30 readiness check for the parking filing pipeline: checks, fixes, limits, reporting |
+| [docs/GENI-PRIVATE-PROFILE-LINK.md](docs/GENI-PRIVATE-PROFILE-LINK.md) | Getting the link to a private Geni profile the owner is already authorized to view |
 | [docs/PHISHING-HANDLING.md](docs/PHISHING-HANDLING.md) | Safe procedure for investigating and reporting phishing, with a synthetic practice sample |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change these docs, and the label and milestone scheme used in every repo |
 
@@ -43,3 +44,4 @@ short entry points for Tab, Folk, Poke, Pally and N9, and for each built solutio
 without duplicating the working guides.
 
 License: MIT.
+
