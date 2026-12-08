@@ -1,45 +1,43 @@
-# Finding a direct link to a private Geni profile
+# Getting the link to a private Geni profile you are authorized to see
 
-How to turn a screenshot or a description of a private Geni profile into its
-direct link, using a free (Basic) Geni account. General method only; no real
-profiles appear here. Written 2026-12-08.
+How to get a usable link to a private Geni profile when the tree owner has
+asked for it and the profile is already open to the owner or to the account
+that is used. General method only; no real profiles appear here. Written
+2026-12-08.
 
-## Why this is needed
+## Scope and boundary
 
-A private profile's name is hidden from people outside its family group, and
-on a Basic account every "View Profile" button leads to a Pro signup page, so
-the search row offers no clickable link. The profile's numeric GUID is still
-present in the search page's HTML, and Geni serves a minimal profile page at
-the direct URL even to Basic accounts. Use those two facts.
+- Use this only for profiles the tree owner is already authorized to view:
+  profiles in the owner's own tree, profiles shared with the owner's account
+  by their manager, or profiles Geni itself shows to that account.
+- Do not try to get around Geni's privacy settings. Do not collect profile
+  IDs from search-result HTML or page source, and do not guess or enumerate
+  IDs or URLs. If the profile is not open to the account, stop.
+- Deciding which real person a profile represents belongs to the tree owner.
+  This procedure only recovers a link.
+- Do not contact profile managers or family-group members unless the owner
+  explicitly asks.
 
 ## Steps
 
-1. **Filter the people search.** Start at
-   `https://www.geni.com/search?search_type=people` and add every identifying
-   detail from the request as a filter parameter: `names`, `parent_names`,
-   `sibling_names`, `living_status` (`living` or `deceased`) and
-   `shared_status` (`private`). Page through with `&page=2`, `&page=3` and so
-   on until the row with the expected manager appears.
-2. **Extract the GUID from the row's full HTML.** Each result row carries the
-   profile GUID as a number of 15 to 20 digits, for example inside element
-   ids such as `shared_icon_<guid>`. Extract the candidates per row with the
-   regex `[0-9]{15,20}`. Never truncate the row HTML before extracting: a
-   sliced row loses the GUID and then looks like "no ID in the row".
-3. **Verify each candidate at its direct URL.** Open
-   `https://www.geni.com/people/private/<guid>`. Even on a Basic account this
-   renders a minimal page with an "Immediate Family" block (Child of,
-   Sibling of) and a "Managed by:" line. Match those against the screenshot
-   or the request details. A match on both immediate family and manager is
-   the identification.
-4. **Report the direct link** `https://www.geni.com/people/private/<guid>`.
-   If more than one candidate matches partially, report all of them with
-   what distinguishes each. Never guess between candidates.
+1. **Start from a route Geni gives you.** In order of preference:
+   - Open the profile from the owner's own tree or from a link the manager
+     shared with the owner.
+   - Open it from a Geni page that already lists it for the account, such as
+     the tree, a relative's profile, or the people search with the filters
+     `names`, `parent_names`, `sibling_names`, `living_status` and
+     `shared_status`.
+2. **Use the link Geni offers.** Open the profile from that page and copy the
+   address from the browser. If Geni shows only an upgrade prompt and no
+   profile, the account has no access: report that and stop.
+3. **Check it is the right profile.** Compare the immediate family and the
+   manager line on the profile page against the request. A match on both is
+   the identification. If more than one candidate matches partially, report
+   all of them with what distinguishes each. Never guess between candidates.
+4. **Report the link** you opened through step 1 or 2, and say which route
+   produced it.
 
-## Rules
+## If access is missing
 
-- Deciding which real person a profile represents belongs to the tree owner.
-  This procedure only recovers the link.
-- If the family or manager lines do not match the request, the candidate is
-  wrong. Keep paging through the search results or report the near misses.
-- Do not contact profile managers or family-group members unless the owner
-  explicitly asks.
+Ask the tree owner to request access from the profile's manager through
+Geni's own sharing or invitation route, then repeat from step 1.
