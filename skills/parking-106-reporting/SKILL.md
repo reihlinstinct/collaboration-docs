@@ -36,14 +36,18 @@ a separate private data repository that runs reviewed versions of this code.
   Instinct states for the task; never file from an unreviewed change.
 - One report per vehicle; never risk a duplicate case. Retries only while
   nothing has reached the municipality.
-- Submission size limits: at most 5 compressed photos per case (the city's
-  cap, always compress). A batch package above about 40 MB fails at the
-  worker's FETCH step with reason DIGEST before any case is filed (on
-  2026-12-10 a 65.7 MB, 12-case package failed this way; every earlier
-  successful batch was 38 MB or less). Check the package size before
-  dispatching. Split a larger submission into several batches, each well
-  under 40 MB, and dispatch them one after another, because the worker runs
-  batches sequentially.
+- Submission limits. Photos: at most 5 compressed photos per case. This is
+  the project's own cap (user decision, 2026-11-22, so the city's system is
+  not overloaded), not a city rule. A reviewer reports that the city's public
+  106 web form shows a lower limit (3 attachments of up to 5 MB each); that
+  is not verified for the API route, and past API cases carried up to 3
+  photos. Batch size: the one observed failure is a 65.7 MB, 12-case package
+  on 2026-12-10, which failed at the worker's FETCH step with reason DIGEST
+  before any case was filed; earlier successful batches were 38 MB or less.
+  The real threshold is not verified, so treat 40 MB as a conservative
+  operating limit: check the package size before dispatching, and split a
+  larger submission into several batches well under it, dispatched one after
+  another because the worker runs batches sequentially.
 - Private-runner Actions minutes are budgeted: run tests on code changes
   only.
 - Report wording rules (category choice, registry facts, address style) are
