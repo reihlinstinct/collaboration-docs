@@ -36,6 +36,14 @@ a separate private data repository that runs reviewed versions of this code.
   Instinct states for the task; never file from an unreviewed change.
 - One report per vehicle; never risk a duplicate case. Retries only while
   nothing has reached the municipality.
+- Submission size limits: at most 5 compressed photos per case (the city's
+  cap, always compress). A batch package above about 40 MB fails at the
+  worker's FETCH step with reason DIGEST before any case is filed (on
+  2026-12-10 a 65.7 MB, 12-case package failed this way; every earlier
+  successful batch was 38 MB or less). Check the package size before
+  dispatching. Split a larger submission into several batches, each well
+  under 40 MB, and dispatch them one after another, because the worker runs
+  batches sequentially.
 - Private-runner Actions minutes are budgeted: run tests on code changes
   only.
 - Report wording rules (category choice, registry facts, address style) are
