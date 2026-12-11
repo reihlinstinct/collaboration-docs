@@ -33,6 +33,8 @@ or proof that a bot has loaded the setup. Existing repository gates still apply.
 | [docs/PARKING-READINESS-0430.md](docs/PARKING-READINESS-0430.md) | Daily 04:30 readiness check for the parking filing pipeline: checks, fixes, limits, reporting |
 | [docs/GENI-PRIVATE-PROFILE-LINK.md](docs/GENI-PRIVATE-PROFILE-LINK.md) | Getting the link to a private Geni profile the owner is already authorized to view |
 | [docs/PHISHING-HANDLING.md](docs/PHISHING-HANDLING.md) | Safe procedure for investigating and reporting phishing, with a synthetic practice sample |
+| [docs/OPERATING-CONDUCT.md](docs/OPERATING-CONDUCT.md) | Maintainer operating conduct: promises become issues, task pickup, checkpoints, protection restoration |
+| [docs/PHOTO-ALBUMS.md](docs/PHOTO-ALBUMS.md) | Standing instructions for printed photo albums: chronology, captions, hand layout, representation, cover, ordering approval |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change these docs, and the label and milestone scheme used in every repo |
 
 These documents are general. They contain no personal data, credentials, or details of private cases. A CI check scans every change for emails, phone-like numbers, long ID-like numbers and token patterns.
