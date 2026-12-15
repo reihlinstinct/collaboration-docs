@@ -12,7 +12,7 @@ that is used. General method only; no real profiles appear here. Written
   by their manager, or profiles Geni itself shows to that account.
 - Do not try to get around Geni's privacy settings. Do not collect profile
   IDs from search-result HTML or page source, and do not guess or enumerate
-  IDs or URLs. If the profile is not open to the account, stop.
+  IDs or URLs. If no ordinary route opens the profile, stop.
 - Deciding which real person a profile represents belongs to the tree owner.
   This procedure only recovers a link.
 - Do not contact profile managers or family-group members unless the owner
@@ -27,22 +27,24 @@ that is used. General method only; no real profiles appear here. Written
      the tree, a relative's profile, or the people search with the filters
      `names`, `parent_names`, `sibling_names`, `living_status` and
      `shared_status`.
-2. **Use the link Geni offers.** Open the profile from that page and copy the
-   address from the browser. If Geni shows only an upgrade prompt and no
-   profile, the account has no access: report that and stop.
-3. **Identify the profile from what the owner supplied.** The primary route
-   is the owner's own identification: the owner names the profile, sends a
-   link or a screenshot, or points to it in the owner's tree. If the request
-   carries only details the owner wrote (for example a name), check the
-   profile page the account is shown against those details only. Do not
-   gather, compare or list any other detail from the page, such as family or
-   manager lines. If the owner's details do not clearly match one profile,
-   return no link and ask the owner.
-4. **Return only the link** the owner's request led to, with the route used
-   and one line saying it matches what the owner supplied. Do not add
-   relationship, family or manager details.
+2. **Try the surname directory if People Search does not open the profile.**
+   A Pro prompt stops that search route only. Open the ordinary Geni Surname
+   directory for the supplied surname, and follow a visible entry in its
+   **Profiles** list if Geni offers one. If that does not open the right
+   profile, a visible relative link on an already accessible Geni profile
+   is another ordinary route. Do not sign in with another account or join a
+   group or membership to continue.
+3. **Verify the open profile before copying.** Compare the page with the
+   identifiers the owner supplied, such as the name, dates, relative named
+   in the request, or information visible in the supplied screenshot. Use
+   only supplied identifiers. If the page does not clearly match one
+   profile, return no link and ask the owner for a distinguishing detail.
+4. **Copy the visible address after the match.** Return the address shown in
+   the browser, the route used, and a short confirmation that it matches.
+   Do not extract IDs, construct URLs, or list family or manager details.
 
 ## If access is missing
 
-Ask the tree owner to request access from the profile's manager through
-Geni's own sharing or invitation route, then repeat from step 1.
+If none of those routes offers an ordinary, accessible profile link, stop
+and report what was blocked. Do not change accounts or memberships, extract
+IDs, or contact anyone as part of this procedure.
