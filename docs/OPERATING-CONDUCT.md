@@ -40,8 +40,10 @@ a claim that it was done.
 
 ## What lives elsewhere
 
-- The merge gate (a review must exist, checks green, merge commits not
-  squash): [WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
+- The merge gate (independent review, green checks, and a signed ordinary merge
+  commit by default; squash is allowed when required by the repository and
+  otherwise permitted):
+  [WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
 - Issue labels, milestones and picking order: [CONTRIBUTING](../CONTRIBUTING.md).
 - Filing and evidence guardrails per collaborator: the working guides in
   this directory.

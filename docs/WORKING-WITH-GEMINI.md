@@ -51,8 +51,8 @@ Every merge into `main` goes through this gate, whoever opened the PR:
   cannot distinguish his decision from an agent review under `reihl`. Instinct
   checks the gate evidence; a second independent Instinct review is not an
   additional requirement. Other repository-specific holds remain unchanged.
-- A normal squash merge with verified signatures. Never bypass protections, never merge with failing or missing checks.
-- The squash message carries a full title and body: what changed, why, tests, limits, the issue link - and no personal data. Use a closing keyword (`fixes #N`) only when the PR fully completes the issue; otherwise use `Refs #N`.
+- Use an ordinary merge commit with verified signatures where the repository permits it. If squash is the only enabled method and there is no repository-specific restriction, the owner has given standing permission to use a verified signed squash without asking again. Do not change settings, weaken any gate, or bypass protections. Never merge with failing or missing checks.
+- When using squash, the message carries a full title and body: what changed, why, tests, limits, the issue link - and no personal data. Use a closing keyword (`fixes #N`) only when the PR fully completes the issue; otherwise use `Refs #N`.
 - **Paired PRs land together.** Some changes only work as a pair (for example a code change and the behavior change that depends on it). Never merge one half of a pair. If you are not sure whether a PR is paired, ask on the PR and wait.
 - A merge is not deployment. Live external effects (live API writes, spending, deploys, municipal filings, messages to third parties) need the owner's separate approval each time.
 
