@@ -27,19 +27,21 @@ that is used. General method only; no real profiles appear here. Written
      the tree, a relative's profile, or the people search with the filters
      `names`, `parent_names`, `sibling_names`, `living_status` and
      `shared_status`.
-2. **Use the link Geni offers.** Open the profile from that page and copy the
-   address from the browser. If the people-search row only offers a Pro
-   upgrade, check Geni's public surname directory before concluding that no
-   link is available:
-   - Open `https://www.geni.com/surnames/people/<surname>?page=N`, replacing
-     `<surname>` with the surname from the request and `N` with a page number.
-     Use the directory's pagination to find entries for the given name.
-   - Follow only a profile link displayed in the directory. Confirm that the
-     opened profile matches the details supplied by the owner (step 3), then
-     copy the address from the browser. A name match or an upgrade link is
-     not enough.
-   - If no matching link is published, or the listed link also leads to an
-     upgrade, sign-in, or access prompt, stop and use the access route below.
+2. **Open only a profile link Geni shows.** If any route leads to a sign-in,
+   upgrade, or access prompt, stop and use the access route below. Do not
+   try another route around the prompt or copy the prompt URL as a profile
+   link.
+   - If people search shows no profile link and has not shown an access
+     prompt, you may check the public surname directory for the surname the
+     owner supplied. Open only the public page for that surname and follow
+     the directory's own pagination for that surname. Check at most three
+     pages total for the given name, including the first page. Stop sooner
+     if you identify a match, run out of pages, or encounter a prompt.
+   - A directory listing is not proof of identity or access. Follow only a
+     profile link the directory displays. On any route, copy the address
+     only after the profile opens and you confirm it against the owner's
+     supplied details (step 3). If no match is confirmed within the limit,
+     return no link and use the access route below.
 3. **Identify the profile from what the owner supplied.** The primary route
    is the owner's own identification: the owner names the profile, sends a
    link or a screenshot, or points to it in the owner's tree. If the request
