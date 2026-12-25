@@ -40,8 +40,12 @@ a claim that it was done.
 
 ## What lives elsewhere
 
-- The merge gate (a review must exist, checks green, merge commits not
-  squash): [WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
+- The merge gate: independent review, green checks, and all repository-specific
+  requirements, including required Code Owner approval, apply to both merge
+  methods. Use a verified signed merge commit by default. Use a verified signed
+  squash only when squash is the only enabled merge method and the repository
+  permits it. See
+  [WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
 - Issue labels, milestones and picking order: [CONTRIBUTING](../CONTRIBUTING.md).
 - Filing and evidence guardrails per collaborator: the working guides in
   this directory.
