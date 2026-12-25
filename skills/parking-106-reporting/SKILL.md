@@ -36,6 +36,12 @@ a separate private data repository that runs reviewed versions of this code.
   Instinct states for the task; never file from an unreviewed change.
 - One report per vehicle; never risk a duplicate case. Retries only while
   nothing has reached the municipality.
+- If a plate is unreadable, check the private reports archive first for a
+  repeat vehicle. Compare the archived original with the new photo, then
+  cross-check the plate and vehicle against the official registry. Matching
+  the location or model alone is not enough. Ask the user only if no
+  certain match remains. Never guess a plate or attach an old photo as
+  evidence of the new incident.
 - Submission limits. Photos: at most 5 compressed photos per case. This is
   the project's own cap (user decision, 2026-11-22, so the city's system is
   not overloaded), not a city rule. A reviewer reports that the city's public
