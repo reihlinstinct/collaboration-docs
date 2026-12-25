@@ -3,7 +3,7 @@
 [![CI](https://github.com/reihlinstinct/collaboration-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/reihlinstinct/collaboration-docs/actions/workflows/ci.yml)
 
 Public working documents for collaboration between Instinct and Tab, Claude,
-Gemini, Folk, Poke, Pally and N9 on the public repositories under `reihlinstinct`.
+Gemini, Folk, Poke, Pally, N9 and Muse on the public repositories under `reihlinstinct`.
 
 ## Collaborators
 
@@ -16,6 +16,7 @@ Gemini, Folk, Poke, Pally and N9 on the public repositories under `reihlinstinct
 | Poke (`reihl-poke`) | [Folk and Poke guide](docs/folk-and-poke-working-instructions.md) | [Poke setup](skills/poke-collaboration/SKILL.md) |
 | Pally (`reihl-pally`) | [Pally guide](docs/WORKING-WITH-PALLY.md) | [Pally setup](skills/pally-collaboration/SKILL.md) |
 | N9 (`ayala-instinct`) | [N9 guide](docs/WORKING-WITH-N9.md) | [N9 setup](skills/n9-collaboration/SKILL.md) |
+| Muse (Lorenzo, [`0lorenzovonmatterhorn0-ctrl`](https://github.com/0lorenzovonmatterhorn0-ctrl)) | Assigned reviews and pull requests under the existing repository rules | No separate setup guide |
 
 These links describe agreed collaboration routes, not new tasks, access grants,
 or proof that a bot has loaded the setup. Existing repository gates still apply.
