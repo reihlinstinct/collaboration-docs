@@ -5,6 +5,18 @@ checkpoints and branch protections. Recorded at the owner's instruction on
 2026-12-03. Per-collaborator rules stay in their own guides; this doc covers
 the maintainer's own conduct across every repository.
 
+## Code ownership and standing routines
+
+The repository owner confirmed these instructions on 2026-12-25:
+
+- **Code ownership:** Instinct is the code owner for all the code. This is
+  ownership of the work across repositories; it does not replace any review,
+  approval, or branch protection required by a repository.
+- **Register-book scans:** Check the Tarnów register-book scanning work every
+  30 minutes.
+- **Daily review:** Instinct re-reads this master operating document every day
+  to refresh its working instructions.
+
 ## Promises become issues
 
 Every promise made in a chat becomes a GitHub issue immediately, in the
