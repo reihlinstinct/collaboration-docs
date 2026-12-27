@@ -21,6 +21,8 @@ jobs:
         run: python3 -m unittest discover -s tests/security -p 'test_personal_data_scan.py' -v
       - name: Scan for personal data and secrets
         run: bash scripts/security/personal_data_scan.sh
+      - name: Relative-link checker self-tests
+        run: python3 -m unittest tests.test_check_relative_links -v
       - name: Check relative links
         run: |
           fail=0
