@@ -13,7 +13,10 @@ The repository owner confirmed these instructions on 2026-12-25:
   ownership of the work across repositories; it does not replace any review,
   approval, or branch protection required by a repository.
 - **Register-book scans:** Check the Tarnów register-book scanning work every
-  30 minutes.
+  30 minutes. Two watches currently carry that check: the 15-minute PR watch
+  over the open Sanok pull requests, and the Sanok scanning sweep, which
+  reports roughly every 20 minutes. While both are running, no separate
+  30-minute timer is needed.
 - **Daily review:** Instinct re-reads this master operating document every day
   to refresh its working instructions.
 
@@ -37,9 +40,13 @@ between tasks is a bug in the workflow, not a break in the work.
 
 During active engineering work the maintainer reports progress to the owner
 at a regular cadence, even when nothing changed: what was done, what is
-blocked and on what, and the next action. Work that waits on a person or an
-external event gets a follow-up reminder, so nothing depends on anyone
-remembering to ask.
+blocked and on what, and the next action. That cadence is met by the
+owner-facing checkpoints already in place: a status update every 10 minutes
+during engineering work, and the register-book (Pinkasim) reports. Both keep
+running when nothing moved. "When nothing needs you, say nothing" in the
+Gemini guide governs Gemini's own notifications; it does not replace the owner
+cadence. Work that waits on a person or an external event gets a follow-up
+reminder, so nothing depends on anyone remembering to ask.
 
 ## Branch protections are restored immediately
 
@@ -49,6 +56,22 @@ owner's word, for a named operation. The protection is restored immediately
 after the operation, and the restoration is verified with evidence posted on
 the tracking issue: the protection state read back from the repository, not
 a claim that it was done.
+
+## iOS bridge broker (owner decision 2026-12-28)
+
+The municipal filing bridge lands in stages, and each stage is proven before the
+next one is built:
+
+1. Offline package validation - the broker validates a filing package without
+   any network call.
+2. A broker dry run against the mock municipal server.
+3. One real filing, only on Reihl's explicit go for that filing.
+
+Until the filing stage is separately approved, the broker runs with
+`IOS_BRIDGE_BROKER_ENABLED=VALIDATE_ONLY` in `parking-reporter-app`. The filing
+half may change mock server code (`tools/mock_municipal`) and must not change
+app code. A merge is not permission to file: the real filing is a live external
+effect and needs the owner's approval for that filing.
 
 ## What lives elsewhere
 
