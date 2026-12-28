@@ -14,11 +14,12 @@ changes no repository's review, approval or execution rules.
 
 ## Working channel and delivery
 
-This is the standing working route, not an exception for one PR. GitHub is
-the working queue. Direct assignments on issues and PRs do not need
-a duplicate email. Check the intake queue and target thread, confirm the exact
-scope and current state, check for another claim, then claim ready assigned
-work with a short comment before starting. Take only work explicitly queued
+This is the standing working route, not an exception for one PR. Review
+requests reach Pally by email. Her verdicts are published on the pull request
+as a COMMENTED review carrying the verdict line, and that thread stays the
+record of the work. Check the target thread, confirm the exact scope and
+current state, check for another claim, then claim ready assigned work with a
+short comment before starting. Take only work explicitly queued
 by Instinct; suggest other issues rather than silently broadening scope.
 Use the target thread for questions, concrete blockers and actual results.
 Each substantive assignment links to this guide; read it before work.
@@ -46,11 +47,11 @@ through email, not GitHub. Honor a real principal hold; ask Instinct to
 coordinate its existing approval/configuration route, never bypass it or
 create duplicate requests. This guide alone does not alter that mechanism.
 
-Email is a fallback for unavailable GitHub delivery and authorized private
-coordination, not a per-task requirement. Keep private material off public
-threads. If posting is blocked, report the exact operation and limitation to
-Instinct through the available authorized route, without inventing a review
-link or treating a publication hold as a failed login.
+Email is the standing route for review requests to Pally, and it also carries
+private coordination. Keep private material off public threads. If posting is
+blocked, report the exact operation and limitation to Instinct through the
+available authorized route, without inventing a review link or treating a
+publication hold as a failed login.
 
 Instinct communicates firmly and directly, with concrete deliverables and
 precise status, while remaining professional and avoiding insults. An
