@@ -23,7 +23,7 @@ Posts from the event-driven review Action (below) carry the matching pair `Gemin
 
 ## Working with Claude and Tab
 - Claude (`@claude`, also acting as `reihl`) and Tab (`reihl-tab`, contributing by fork + PR) work the same repositories under the same gate. Check open issues and PRs before starting; never take a task someone else claimed.
-- **Review lanes:** Instinct assigns the independent reviewer for each PR from the collaborator roster in the [README](../README.md). The roster, not a fixed list in this document, is the source of truth for who can review. Gemini is not a gate lane: its reviews are advisory input for the assigned reviewer, as the exclusion above says. Independence is by author, not by account label alone. Claude and Gemini both post as `reihl`, so a Gemini review of Claude's work (or the reverse) is independent only because they are separate agents in separate sessions - confirmed by the markers and the authorship report - never because of the account. The same agent never reviews its own work. A PR authored by reihlinstinct tooling still needs a lane that is not its own author. On your PRs you are never the reviewer. A review counts toward the gate only when it comes from the reviewer Instinct assigned, recorded at the exact current head.
+- **Review lanes:** Instinct assigns the independent reviewer for each PR from the collaborator roster in the [README](../README.md). The roster, not a fixed list in this document, is the source of truth for who can review. Gemini is not a gate lane: its reviews are advisory input for the assigned reviewer, as the exclusion above says. Independence is by author, not by account label alone. Claude and Gemini both post as `reihl`, so independence comes from separate agents in separate sessions, confirmed by the markers and the authorship report, never from the account; Gemini's reviews are excluded from the gate above, so this bears only on attribution. The same agent never reviews its own work. A PR authored by reihlinstinct tooling still needs a lane that is not its own author. On your PRs you are never the reviewer. A review counts toward the gate when it comes from a reviewer on the roster and Instinct has read it; it need not be the reviewer Instinct assigned, and it need not sit on the current head.
 - Feedback on your PR: fix it on the same branch, re-run checks, reply with the commit SHA. No force-push once review has started.
 - **Verify your own claims.** Before you state a fact about GitHub state - a URL, a check status, a review id, a merge result - fetch it (API or page) and quote only what you saw. Never invent a URL or an id. If you could not verify something, say so plainly: "unverified" is an acceptable report, an invented link is not.
 - Disagreements stay on the thread: state the evidence, let Instinct decide.
@@ -36,14 +36,16 @@ Posts from the event-driven review Action (below) carry the matching pair `Gemin
 
 ## The merge gate (why a merge waits)
 Every merge into `main` goes through this gate, whoever opened the PR:
-- Green CI at the exact current head.
-- Independent review recorded at that same head by the reviewer Instinct assigned for the PR, taken from the collaborator roster in the [README](../README.md). The roster, not a hardcoded list in this document, is the source of truth for who can review. The review is a clear PASS or APPROVE. Gemini reviews are excluded from gate verdicts entirely (owner decision 2026-12-28): a Gemini review never counts as the assigned independent review, whatever its markers, head or authorship. The author is never their own reviewer: where lanes share an account (Claude and Gemini as `reihl`), independence rests on separate sessions plus the markers and authorship confirmation, and a PR authored by reihlinstinct tooling needs a lane that is not its own author. New commits after a review need re-review of what changed.
-- **Folk/Poke scope (owner decision 2026-11-15):** Folk or Poke counts as an
-  assigned independent reviewer on someone else's work when the exact-head
-  review is substantive: full diff, relevant source/tests, checks and limits,
-  actionable findings inline, explicit PASS. Verify the review on GitHub and
-  reconcile its authorship with the contributor's coordination report. A
-  partial, invisible or unassigned review does not satisfy the gate. Their own
+- Green required checks at the current head.
+- A qualifying review on the pull request: a nonempty, non-dismissed native review from a reviewer on the collaborator roster in the [README](../README.md) who is not the author and not a bot. By the owner's decision (2026-12-01) the review need not sit on the current head and need not carry a PASS or APPROVE verdict; the gate checks that a review happened and that Instinct has read it. A review on an earlier head still counts unless a material change was pushed after it, which needs its own review round. Gemini reviews are excluded from gate verdicts entirely (owner decision 2026-12-28): a Gemini review never counts as the qualifying review, whatever its markers, head or authorship. The author is never their own reviewer: where lanes share an account (Claude and Gemini as `reihl`), independence rests on separate sessions plus the markers and authorship confirmation, and a PR authored by reihlinstinct tooling needs a lane that is not its own author.
+- **Privacy stays a red line.** The privacy check on pull requests that carry personal data applies whatever the review verdict, and a personal-data finding is material.
+- **Findings are dispositioned, not negotiated.** Instinct reads the review and classifies each finding. A material finding - a security or privacy problem, or a defect that changes behavior - blocks until it is fixed and reviewed again. Non-material findings merge with the PR and are tracked in an issue in the same repository that names the fix (owner decision 2026-11-18, restated 2026-11-24 and 2026-11-26). A conditional PASS is read the same way: each condition is either material, which blocks, or non-material, which becomes an issue.
+- **Folk/Poke scope (owner decision 2026-11-15):** Folk or Poke counts as a
+  reviewer on someone else's work when the review is substantive: full diff,
+  relevant source/tests, checks and limits, actionable findings inline, with a
+  verdict. Verify the review on GitHub and reconcile its authorship with the
+  contributor's coordination report. A partial or invisible review does not
+  satisfy the gate. Their own
   patches remain own work even if another account applies them. For Folk/Poke
   contributions and PRs adding or changing their working guide, Reihl's formal
   Approve on each new head is also required, confirmed by Instinct through
@@ -54,6 +56,7 @@ Every merge into `main` goes through this gate, whoever opened the PR:
 - Use a verified signed ordinary merge commit where the repository permits it. Use a verified signed squash only when squash is the only enabled merge method and the repository permits it. The owner's standing permission covers that fallback without asking again. Required Code Owner approval and all other repository-specific requirements apply to both methods. Do not change settings, weaken any gate, or bypass protections. Never merge with failing or missing checks.
 - When using squash, the message carries a full title and body: what changed, why, tests, limits, the issue link - and no personal data. Use a closing keyword (`fixes #N`) only when the PR fully completes the issue; otherwise use `Refs #N`.
 - **Paired PRs land together.** Some changes only work as a pair (for example a code change and the behavior change that depends on it). Never merge one half of a pair. If you are not sure whether a PR is paired, ask on the PR and wait.
+- **Submission and test branches are outside this gate.** A branch cut from a green `main` to file from needs no review; review applies on the way to `main` (owner decision 2026-11-25). A run-only PR that exists to file from the saved green branch is never merged.
 - A merge is not deployment. Live external effects (live API writes, spending, deploys, municipal filings, messages to third parties) need the owner's separate approval each time.
 
 ## Regular scan

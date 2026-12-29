@@ -13,10 +13,9 @@ The repository owner confirmed these instructions on 2026-12-25:
   ownership of the work across repositories; it does not replace any review,
   approval, or branch protection required by a repository.
 - **Register-book scans:** Check the Tarnów register-book scanning work every
-  30 minutes. Two watches currently carry that check: the 15-minute PR watch
-  over the open Sanok pull requests, and the Sanok scanning sweep, which
-  reports roughly every 20 minutes. While both are running, no separate
-  30-minute timer is needed.
+  30 minutes. The Tarnów sweep itself carries that check: the reader,
+  transcriber and dev manager chain runs continuously and reports as it goes,
+  so no separate 30-minute timer is needed.
 - **Daily review:** Instinct re-reads this master operating document every day
   to refresh its working instructions.
 
@@ -57,6 +56,32 @@ after the operation, and the restoration is verified with evidence posted on
 the tracking issue: the protection state read back from the repository, not
 a claim that it was done.
 
+## Tarnów register publishing (owner decision 2026-12-15, index cross-check 2026-12-29)
+
+The Tarnów register transcriptions in `reihlinstinct/tarnow-jewish-records-index`
+publish on green checks alone. Transcribed text is not code that needs a review:
+branches, pull requests and merges on green required checks are standing
+permission, without asking the owner for each batch. Reviews from Pally, N9 and
+Muse are welcome and useful, but none is a precondition for a merge. Signing,
+the source-language rule, the privacy scan, the index rebuild and the batch-size
+rule in that repository's CONTRIBUTING still apply.
+
+Before a record is published, its names are cross-checked against the archive's
+own index (skorowidz). Reading errors cluster in a surname's first letter or
+final syllable, and the index catches them; two readings of the same page can
+disagree with each other. A name the index contradicts is not published until
+the scan has been read again.
+
+Published records get the same check: a sample of published acts is compared
+with the index, every contradiction is re-read against the original scan, and
+confirmed errors go out as a corrective PR that names the act, the field, the
+published reading, the corrected reading and the scan. A correction counts only
+when the site shows the corrected reading.
+
+Publication to the public site happens on merge. That is this repository's
+approved route, not a separate live external effect needing a fresh approval for
+each batch.
+
 ## iOS bridge broker (owner decision 2026-12-28)
 
 The municipal filing bridge lands in stages, and each stage is proven before the
@@ -75,11 +100,11 @@ effect and needs the owner's approval for that filing.
 
 ## What lives elsewhere
 
-- The merge gate: independent review, green checks, and all repository-specific
-  requirements, including required Code Owner approval, apply to both merge
-  methods. Use a verified signed merge commit by default. Use a verified signed
-  squash only when squash is the only enabled merge method and the repository
-  permits it. See
+- The merge gate: green required checks, a qualifying review, and all
+  repository-specific requirements, including required Code Owner approval,
+  apply to both merge methods. Use a verified signed merge commit by default.
+  Use a verified signed squash only when squash is the only enabled merge method
+  and the repository permits it. See
   [WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
 - Issue labels, milestones and picking order: [CONTRIBUTING](../CONTRIBUTING.md).
 - Filing and evidence guardrails per collaborator: the working guides in
