@@ -57,7 +57,7 @@ Every merge into `main` goes through this gate, whoever opened the PR:
 - When using squash, the message carries a full title and body: what changed, why, tests, limits, the issue link - and no personal data. Use a closing keyword (`fixes #N`) only when the PR fully completes the issue; otherwise use `Refs #N`.
 - **Paired PRs land together.** Some changes only work as a pair (for example a code change and the behavior change that depends on it). Never merge one half of a pair. If you are not sure whether a PR is paired, ask on the PR and wait.
 - **Submission and test branches are outside this gate.** A branch cut from a green `main` to file from needs no review; review applies on the way to `main` (owner decision 2026-11-25). A run-only PR that exists to file from the saved green branch is never merged.
-- A merge is not deployment. Live external effects (live API writes, spending, deploys, municipal filings, messages to third parties) need the owner's separate approval each time.
+- A merge is not deployment. Live external effects (live API writes, spending, deploys, municipal filings, messages to third parties) need the owner's separate approval each time. Publishing the Tarnów register transcriptions to the public site is not one of these: it happens on merge (see "Tarnów register publishing" in [OPERATING-CONDUCT.md](OPERATING-CONDUCT.md)), and the privacy scan still applies to every batch.
 
 ## Regular scan
 - Keep a recurring scan running: a scheduled action if your setup supports one, otherwise the closest recurring mechanism you have. Every few hours, scan the `reihlinstinct` repositories: open issues, open PRs, failing CI, review requests addressed to you.
