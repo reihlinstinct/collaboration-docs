@@ -81,7 +81,7 @@ confirmed errors go out as a corrective PR that names the act, the field, the
 published reading, the corrected reading and the scan. A correction counts only
 when the site shows the corrected reading.
 
-Publication to the public site happens on merge. That is this repository's
+Publication to the public site happens on merge. That is that repository's
 approved route, not a separate live external effect needing a fresh approval for
 each batch.
 
