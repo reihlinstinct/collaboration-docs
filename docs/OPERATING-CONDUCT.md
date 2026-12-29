@@ -61,7 +61,10 @@ a claim that it was done.
 The Tarnów register transcriptions in `reihlinstinct/tarnow-jewish-records-index`
 publish on green checks alone. Transcribed text is not code that needs a review:
 branches, pull requests and merges on green required checks are standing
-permission, without asking the owner for each batch. Reviews from Pally, N9 and
+permission, without asking the owner for each batch. This is an explicit
+exception to the review bullet of the merge gate in
+[WORKING-WITH-GEMINI.md](WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits);
+the green-checks, signing, privacy and structure requirements still apply. Reviews from Pally, N9 and
 Muse are welcome and useful, but none is a precondition for a merge. Signing,
 the source-language rule, the privacy scan, the index rebuild and the batch-size
 rule in that repository's CONTRIBUTING still apply.

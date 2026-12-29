@@ -1,7 +1,7 @@
 # Contributing
 
 - Work from a fork or a branch and open a PR. One focused change per PR, with a clear title and a full description: what changed, why, and any limits.
-- Never push to `main` and never merge your own PR. The maintainer merges when the required checks are green and a qualifying review is on the PR; see the merge gate in [docs/WORKING-WITH-GEMINI.md](docs/WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
+- Never push to `main` and never merge your own PR. The maintainer merges when the required checks are green and a qualifying review is on the PR, unless the repository's published rule exempts that class of PR from the review requirement (see "Tarnów register publishing"); see the merge gate in [docs/WORKING-WITH-GEMINI.md](docs/WORKING-WITH-GEMINI.md#the-merge-gate-why-a-merge-waits).
 - No personal data, secrets, tokens, plates, IDs or private-case details in any file, issue or PR.
 - Docs are in English. Keep them short and concrete.
 
