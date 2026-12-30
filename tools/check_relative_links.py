@@ -17,6 +17,9 @@ Scope and limits:
   Anchor existence is not verified.
 - Skips URLs with a scheme (http, https, mailto and so on), protocol-relative
   URLs and fragment-only links.
+- A target that starts with a slash is read as a repository-root-relative link
+  and resolved against --root, not against the filesystem root. A path that
+  still leaves --root after that (via ..) is reported as escaping it.
 - No network access and no third-party dependencies.
 
 Usage:
@@ -113,7 +116,10 @@ def check_document(root, rel_doc):
         path = local_path_part(target)
         if path is None:
             continue
-        resolved = os.path.normpath(os.path.join(base, path))
+        if path.startswith('/'):
+            resolved = os.path.normpath(os.path.join(root, path.lstrip('/')))
+        else:
+            resolved = os.path.normpath(os.path.join(base, path))
         if not is_inside(root, resolved):
             problems.append(
                 f'{rel_doc}:{lineno}: link escapes repository root: {target!r}'

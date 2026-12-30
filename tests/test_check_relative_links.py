@@ -280,5 +280,22 @@ class TrackedListingTests(TempRepoCase):
         self.assertNotIn('ok.md:1', out)
 
 
+class RootRelativeTargetTest(TempRepoCase):
+    """A target starting with / is a repository-root-relative link."""
+
+    def test_root_relative_target_resolves_against_root(self):
+        write(self.root, 'docs/other.md', '# other\n')
+        write(self.root, 'docs/here.md', '[x](/docs/other.md)\n')
+        code, out, err = self.run_main('--root', self.root, 'docs/here.md')
+        self.assertEqual(code, 0, out + err)
+
+    def test_root_relative_target_still_reports_a_missing_file(self):
+        write(self.root, 'docs/here.md', '[x](/docs/missing.md)\n')
+        code, out, err = self.run_main('--root', self.root, 'docs/here.md')
+        self.assertEqual(code, 1)
+        self.assertIn('broken relative link', out)
+        self.assertNotIn('escapes repository root', out + err)
+
+
 if __name__ == '__main__':
     unittest.main()
