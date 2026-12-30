@@ -93,9 +93,15 @@ proof of automatic loading, installation or a continuing job.
    evidence.
 
 Instinct qualifies the result against the target repository's current gate.
-Do not assume that an allowlist or permission in one repository applies in
-another. Only the authorized maintainer merges after the required checks and
-approvals. No self-merge, bypass or change of settings to make a gate pass.
+Each repository's own gate decides whether a Pally result counts there; this
+guide adds no eligible reviewer and changes no gate. The canonical gate defers
+to the collaborator roster in the README, which lists Pally among the
+collaborators; being listed there is not an admission by any particular
+repository, and a repository that has not admitted her does not admit her by
+anything written here. Do not assume that an allowlist or permission in one
+repository applies in another. Only the authorized maintainer merges after the
+required checks and approvals. No self-merge, bypass or change of settings to
+make a gate pass.
 
 ## Contributions and boundaries
 
