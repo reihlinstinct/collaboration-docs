@@ -24,15 +24,10 @@ jobs:
       - name: Relative-link checker self-tests
         run: python3 -m unittest tests.test_check_relative_links -v
       - name: Check relative links
-        run: |
-          fail=0
-          for f in $(git ls-files '*.md'); do
-            d=$(dirname "$f")
-            for l in $(grep -oE '\]\(([^)#:]+)\)' "$f" | sed -E 's/^\]\(|\)$//g'); do
-              [ -e "$d/$l" ] || { echo "::error file=$f::broken link $l"; fail=1; }
-            done
-          done
-          exit $fail
+        # The tool understands the same targets the tests pin, including
+        # repository-root-relative ones that the old grep loop joined onto the
+        # document's directory and reported as broken.
+        run: python3 tools/check_relative_links.py
 
   privacy-shadow:
     runs-on: ubuntu-24.04
