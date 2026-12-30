@@ -11,17 +11,18 @@ permission. Writes to a live tree stay with the tree owner.
 
 ## What this covers
 
-Six jobs, in the order they run:
+Six jobs, in the order they run, with the section each one lives in:
 
-1. **Search** — find the person in the sources the owner can see.
+1. **Search** — find the person in the sources the owner can see (§1).
 2. **Check** — establish whether the person is already in the tree, and what
-   we already hold on them.
-3. **Read** — take the family and the dates off a profile correctly.
-4. **Prove** — turn what was found into a cited source.
+   we already hold on them (§2).
+3. **Read** — take the family and the dates off a profile correctly (§3, §4).
+4. **Prove** — turn what was found into a cited source (§7).
 5. **Hand off** — pass only grounded dates on, and everything else to a gap
-   list.
+   list (§8).
 6. **Report** — one consolidated summary per round, every claim with its
-   source.
+   source (§8, and the Reporting section of
+   [references/tree-and-uploads.md](references/tree-and-uploads.md)).
 
 ## Load before work
 
@@ -71,8 +72,9 @@ person entered twice is worse than a person entered late.
   "Husband/Wife of …", "Father/Mother of …", and the list under it with each
   relationship named. Reading single cells misses spouses and children
   entirely and produces a false "missing" list.
-- A parent's page lists their children by name even when a child's own page
-  is not open to the account.
+- A parent's page lists their children even when a child's own page is not
+  open to the account: the name usually appears, and an unopened child can
+  appear as `<private>` in the same list (see §6).
 - Take the Hebrew name field when the site has one; it decides how the person
   is spelled in Hebrew output.
 
@@ -92,7 +94,10 @@ come from the owner.
 
 Record, for every date: the Gregorian value, the Hebrew value, and the source
 that gave it. Where a document the owner supplied and a site reading
-disagree, the owner's document wins — and say which one you used.
+disagree, the owner's document decides the value you report and hand off, and
+you say which one you used. The profile field itself stays the owner's call;
+nothing here changes a field from a contested reading
+([references/evidence-and-sources.md](references/evidence-and-sources.md)).
 
 Never assert a place by inference. If the page does not name it, it is not
 known.
@@ -119,8 +124,11 @@ sees them, because the owner manages those profiles.
   person as missing.
 - Report them as private, with the relationship the page does show (for
   example, a visible spouse with six private children).
-- Ask the owner for a screenshot of that page or for the dates. That is the
-  only route.
+- Ask the owner for a screenshot of that page or for the dates. Where the
+  owner wants the profile itself opened to this account, that goes through
+  Geni's own sharing route, which the owner requests from the manager; see
+  [Getting the link to a private Geni profile](../../docs/GENI-PRIVATE-PROFILE-LINK.md).
+  Neither route bypasses the privacy setting.
 
 ## 7. Prove
 

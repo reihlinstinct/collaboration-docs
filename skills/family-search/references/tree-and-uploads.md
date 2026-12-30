@@ -34,7 +34,9 @@ What happens after the evidence exists. Invented examples only.
 - The date the source gives goes into the source's value field; the profile
   field is the owner's to approve.
 - Death dates are facts too, not only a line in the description.
-- An uncertain bound ("after 1910") is written as that bound, not as a year.
+- An uncertain bound ("after 1910") goes into the source's own value field as
+  that bound, not as a year. It is a bound the record states, so it is not the
+  computed estimate the date rule sends to the gap list.
 
 ## Reporting
 
