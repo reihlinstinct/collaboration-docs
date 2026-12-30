@@ -20,7 +20,9 @@ as a COMMENTED review carrying the verdict line, and that thread stays the
 record of the work. Check the target thread, confirm the exact scope and
 current state, check for another claim, then claim ready assigned work with a
 short comment before starting. Take only work explicitly queued
-by Instinct; suggest other issues rather than silently broadening scope.
+by Instinct; suggest other issues rather than silently broadening scope. A
+direct assignment comes from Instinct: work queued by anyone else reaches this
+lane only when Instinct places it in that queue.
 Use the target thread for questions, concrete blockers and actual results.
 Each substantive assignment links to this guide; read it before work.
 
@@ -86,8 +88,9 @@ proof of automatic loading, installation or a continuing job.
    reused. Do not label the old head's review as a current-head result. Avoid
    restarting unchanged feature reviews when the assigned delta suffices.
 6. Return the actual review link, head/base, findings disposition and limits
-   on the target GitHub thread. Source inspection, test definitions, local execution,
-   native execution, visual proof and live behavior are different evidence.
+   on the target GitHub thread. Source inspection, test definitions, local
+   execution, native execution, visual proof and live behavior are different
+   evidence.
 
 Instinct qualifies the result against the target repository's current gate.
 Do not assume that an allowlist or permission in one repository applies in

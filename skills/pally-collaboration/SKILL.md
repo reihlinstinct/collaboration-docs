@@ -34,8 +34,11 @@ email or fresh approval for each routine in-scope review/result is required.
 Owner approvals for actions outside established scope remain through email.
 Honor real principal holds and coordinate the existing mechanism with
 Instinct, without bypass or duplicate requests.
-Confirm actual notification reads and any continuing check mechanism rather
+Direct assignments come from Instinct; work queued by anyone else reaches
+this lane only when Instinct places it in the queue. Confirm actual
+notification reads and any continuing check mechanism rather
 than assuming automatic push delivery. Use an authorized private fallback
 when GitHub delivery is unavailable or the content is private. Keep private
-inputs and credentials out of public content. State what was loaded and checked; do not
-claim native execution, installed setup or automatic loading without proof.
+inputs and credentials out of public content. State what was loaded and
+checked; do not claim native execution, installed setup or automatic loading
+without proof.
