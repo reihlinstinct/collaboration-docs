@@ -15,7 +15,8 @@ The repository owner confirmed these instructions on 2026-12-25:
 - **Register-book scans:** Check the Tarnów register-book scanning work every
   30 minutes. The Tarnów sweep itself carries that check: the reader,
   transcriber and dev manager chain runs continuously and reports as it goes,
-  so no separate 30-minute timer is needed.
+  so no separate 30-minute timer is needed. If that chain stops reporting,
+  this rule needs its own 30-minute timer again until it is.
 - **Daily review:** Instinct re-reads this master operating document every day
   to refresh its working instructions.
 
