@@ -17,6 +17,7 @@ particular bot supports automatic discovery or has installed them.
 | Jerusalem 106 reporting pipeline | [parking-106-reporting/SKILL.md](parking-106-reporting/SKILL.md) |
 | Parking reporter Android app | [parking-reporter-app/SKILL.md](parking-reporter-app/SKILL.md) |
 | geni-uploader | [geni-uploader/SKILL.md](geni-uploader/SKILL.md) |
+| Family search (genealogy method) | [family-search/SKILL.md](family-search/SKILL.md) |
 | ginot-hair-plans tracker | [ginot-hair-plans/SKILL.md](ginot-hair-plans/SKILL.md) |
 | parking-stats | [parking-stats/SKILL.md](parking-stats/SKILL.md) |
 | traffic-complaint-form | [traffic-complaint-form/SKILL.md](traffic-complaint-form/SKILL.md) |
