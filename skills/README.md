@@ -14,6 +14,7 @@ particular bot supports automatic discovery or has installed them.
 
 | Solution | Entry point |
 |---|---|
+| Approved report filing (packaging + submission lanes) | [approved-report-filing/SKILL.md](approved-report-filing/SKILL.md) |
 | Jerusalem 106 reporting pipeline | [parking-106-reporting/SKILL.md](parking-106-reporting/SKILL.md) |
 | Parking reporter Android app | [parking-reporter-app/SKILL.md](parking-reporter-app/SKILL.md) |
 | geni-uploader | [geni-uploader/SKILL.md](geni-uploader/SKILL.md) |
