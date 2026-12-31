@@ -102,6 +102,41 @@ half may change mock server code (`tools/mock_municipal`) and must not change
 app code. A merge is not permission to file: the real filing is a live external
 effect and needs the owner's approval for that filing.
 
+## Filing an approved report (owner decisions 2026-12-31)
+
+- **Default route is the app's CI lane, from Stable.** An approved report is filed
+  through the app's own CI from the Stable source. The municipal web form is a
+  backup for when that lane is unavailable, not the preferred route. The owner
+  confirmed on 2026-12-31 that his earlier "through the municipality" instruction
+  meant the fallback, not a preference.
+- **A failed self-check row poisons every lane until main moves.** Each filing lane
+  reads the whole check-run inventory on the commit it files from and refuses if
+  any row is not completed and green. Check-run rows cannot be deleted, so one
+  failed lane attempt leaves a row that refuses every lane on that head. Before
+  dispatching, confirm the source commit carries no completed non-green row named
+  after a lane's own job, and that the source commit is not the head of the ref
+  being dispatched: dispatching creates a check row on that head, and a lane that
+  verifies its own head refuses itself.
+- **A filing lane's pins are pinned commits, not moving refs.** The source pin is a
+  fully green commit; the package pin is an immutable private commit. Never pin
+  the head you dispatch from.
+
+## Reviewers (owner decisions 2026-12-31)
+
+The reviewer pool for the owner's repositories is Pally (`reihl-pally`), N9
+(`ayala-instinct`), Muse and Base44 (`solbergay-dotcom`). The owner's standing
+instruction is that any of them can always be activated for a review. A
+qualifying review means an independent review submitted on the exact head whose
+verdict line the repository's review gate parses; a review on another head does
+not count, an author cannot review their own pull request, and a bot account of
+the same name does not count.
+
+Base44 was added to `parking-reporter-app` on 2026-12-31: invited as a
+collaborator and added to that repository's review-gate allowlist. Its reviews
+count there like Pally's and N9's. Reviewer availability is not the same as
+reviewer authority: a reviewer that is out of quota or silent is replaced by the
+next one in the pool, never by lowering the gate.
+
 ## What lives elsewhere
 
 - The merge gate: green required checks, a qualifying review, and all
